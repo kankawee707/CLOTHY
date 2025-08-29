@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothy</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Google Fonts - Itim -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Itim', cursive;
+            background-color: #f8f8f8; /* Off-white */
+            color: #333;
+        }
+        .container-fluid {
+            max-width: 960px;
+        }
+        .card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background-color: #d5e8d5; /* Light green */
+            color: #333;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+        .btn-primary {
+            background-color: #fdfd96; /* Yellow */
+            border-color: #fdfd96;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #e5e58e;
+            border-color: #e5e58e;
+        }
+        .btn-outline-secondary {
+            border-color: #333;
+            color: #333;
+        }
+        .btn-outline-secondary:hover {
+            background-color: #333;
+            color: white;
+        }
+        .btn-outline-danger {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 p-3">
+        
+        <!-- Auth Section (Login & Register) -->
+        <div id="auth-section" class="row justify-content-center w-100" style="display: none;">
+            <!-- Register Card -->
+            <div id="register-card" class="col-md-6 col-lg-5 mb-4">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4">สมัครสมาชิก Clothy</h2>
+                    <form id="register-form">
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">อีเมล</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">รหัสผ่าน</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">สร้างบัญชี</button>
+                        </div>
+                    </form>
+                    <p class="text-center mt-3">มีบัญชีอยู่แล้ว? <a href="#" id="show-login">เข้าสู่ระบบ</a></p>
+                </div>
+            </div>
+
+            <!-- Login Card -->
+            <div id="login-card" class="col-md-6 col-lg-5 mb-4" style="display: none;">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4">เข้าสู่ระบบ Clothy</h2>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">อีเมล</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">รหัสผ่าน</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+                        </div>
+                    </form>
+                    <p class="text-center mt-3">ยังไม่มีบัญชี? <a href="#" id="show-register">สมัครสมาชิก</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="w-100" style="display: none;">
+            <div class="row">
+                <!-- Clothing Input Card -->
+                <div class="col-12 mb-4">
+                    <div class="card">
+                        <div class="card-header text-dark">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="mb-0">เพิ่มเสื้อผ้าใหม่</h3>
+                                <button id="logoutBtn" class="btn btn-sm btn-light">ออกจากระบบ</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <form id="clothing-form">
+                                <div class="mb-3">
+                                    <label for="clothingName" class="form-label">ชื่อเสื้อผ้า</label>
+                                    <input type="text" class="form-control" id="clothingName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="clothingType" class="form-label">ประเภท</label>
+                                    <input type="text" class="form-control" id="clothingType" placeholder="เช่น เสื้อเชิ้ต, กางเกงยีนส์" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="clothingColor" class="form-label">สี</label>
+                                    <input type="text" class="form-control" id="clothingColor" placeholder="เช่น น้ำเงิน, เหลือง" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="clothingOccasion" class="form-label">โอกาส</label>
+                                    <input type="text" class="form-control" id="clothingOccasion" placeholder="เช่น ไปทำงาน, วันหยุด" required>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary" id="saveBtn">บันทึก</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clothing List Card -->
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header text-dark">
+                            <h3 class="mb-0">รายการเสื้อผ้าของคุณ</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul id="clothingList" class="list-group">
+                                <!-- Clothing items will be dynamically added here -->
+                            </ul>
+                            <p id="noDataMessage" class="text-center mt-3 text-muted" style="display: none;">ยังไม่มีรายการเสื้อผ้าในขณะนี้</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- Firebase SDKs -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+        import { getDatabase, ref, onValue, push, update, remove } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZIptX3MSWJ1rcWploceBMRQ3uh2lzN-U",
+            authDomain: "fir-1cfe4.firebaseapp.com",
+            databaseURL: "https://fir-1cfe4-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "fir-1cfe4",
+            storageBucket: "fir-1cfe4.firebasestorage.app",
+            messagingSenderId: "176775586260",
+            appId: "1:176775586260:web:385ba76fbc2262b095f641",
+            measurementId: "G-Z2EJ9RKBJZ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        // UI elements
+        const authSection = document.getElementById('auth-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const registerCard = document.getElementById('register-card');
+        const loginCard = document.getElementById('login-card');
+        const showLoginBtn = document.getElementById('show-login');
+        const showRegisterBtn = document.getElementById('show-register');
+        const registerForm = document.getElementById('register-form');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const clothingForm = document.getElementById('clothing-form');
+        const clothingList = document.getElementById('clothingList');
+        const noDataMessage = document.getElementById('noDataMessage');
+        const saveBtn = document.getElementById('saveBtn');
+
+        let currentClothingId = null;
+
+        // Show/Hide forms
+        showLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerCard.style.display = 'none';
+            loginCard.style.display = 'block';
+        });
+
+        showRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginCard.style.display = 'none';
+            registerCard.style.display = 'block';
+        });
+
+        // --- Firebase Authentication ---
+
+        // Handle user authentication state changes
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in, show dashboard
+                authSection.style.display = 'none';
+                dashboardSection.style.display = 'block';
+                console.log("เข้าสู่ระบบเรียบร้อยแล้ว, User ID:", user.uid);
+                // Listen for real-time data
+                listenForClothing(user.uid);
+            } else {
+                // User is signed out, show auth forms
+                authSection.style.display = 'flex';
+                dashboardSection.style.display = 'none';
+                console.log("ออกจากระบบแล้ว");
+            }
+        });
+
+        // User registration
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = registerForm.regEmail.value;
+            const password = registerForm.regPassword.value;
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    console.log("สมัครสมาชิกสำเร็จ:", userCredential.user);
+                    alert("สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ.");
+                })
+                .catch((error) => {
+                    console.error("ข้อผิดพลาดในการสมัครสมาชิก:", error.message);
+                    alert("เกิดข้อผิดพลาด: " + error.message);
+                });
+        });
+
+        // User login
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = loginForm.loginEmail.value;
+            const password = loginForm.loginPassword.value;
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    console.log("เข้าสู่ระบบสำเร็จ:", userCredential.user);
+                })
+                .catch((error) => {
+                    console.error("ข้อผิดพลาดในการเข้าสู่ระบบ:", error.message);
+                    alert("เกิดข้อผิดพลาด: " + error.message);
+                });
+        });
+
+        // User logout
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth)
+                .then(() => {
+                    console.log("ออกจากระบบสำเร็จ");
+                    // UI will automatically update via onAuthStateChanged
+                })
+                .catch((error) => {
+                    console.error("ข้อผิดพลาดในการออกจากระบบ:", error.message);
+                    alert("ไม่สามารถออกจากระบบได้: " + error.message);
+                });
+        });
+
+        // --- Firebase Realtime Database (CRUD) ---
+
+        // Listen for real-time data changes
+        function listenForClothing(userId) {
+            const clothingRef = ref(db, `users/${userId}/clothing`);
+            onValue(clothingRef, (snapshot) => {
+                const clothingItems = snapshot.val();
+                clothingList.innerHTML = '';
+                if (clothingItems) {
+                    noDataMessage.style.display = 'none';
+                    Object.keys(clothingItems).forEach(key => {
+                        const item = clothingItems[key];
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item d-flex justify-content-between align-items-center mb-2 rounded-3 shadow-sm';
+                        li.setAttribute('data-id', key);
+
+                        const itemContent = document.createElement('div');
+                        itemContent.innerHTML = `
+                            <div>
+                                <h5 class="mb-1">ชื่อ: ${item.name}</h5>
+                                <p class="mb-0"><small class="text-muted">ประเภท: ${item.type}</small></p>
+                                <p class="mb-0"><small class="text-muted">สี: ${item.color}</small></p>
+                                <p class="mb-0"><small class="text-muted">โอกาส: ${item.occasion}</small></p>
+                            </div>
+                        `;
+                        
+                        const buttonGroup = document.createElement('div');
+                        buttonGroup.className = 'btn-group';
+                        buttonGroup.innerHTML = `
+                            <button class="btn btn-sm btn-outline-secondary edit-btn">แก้ไข</button>
+                            <button class="btn btn-sm btn-outline-danger delete-btn">ลบ</button>
+                        `;
+
+                        li.appendChild(itemContent);
+                        li.appendChild(buttonGroup);
+                        clothingList.appendChild(li);
+                    });
+                } else {
+                    noDataMessage.style.display = 'block';
+                }
+            }, {
+                onlyOnce: false // Listen for real-time changes
+            });
+        }
+
+        // Add / Update Clothing Item
+        clothingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = clothingForm.clothingName.value;
+            const type = clothingForm.clothingType.value;
+            const color = clothingForm.clothingColor.value;
+            const occasion = clothingForm.clothingOccasion.value;
+            const userId = auth.currentUser.uid;
+            
+            const clothingData = { name, type, color, occasion };
+            
+            if (currentClothingId) {
+                // Update
+                const clothingRef = ref(db, `users/${userId}/clothing/${currentClothingId}`);
+                update(clothingRef, clothingData)
+                    .then(() => {
+                        console.log("อัปเดตข้อมูลสำเร็จ");
+                    })
+                    .catch(error => {
+                        console.error("ข้อผิดพลาดในการอัปเดต:", error);
+                    });
+            } else {
+                // Add new
+                const clothingRef = ref(db, `users/${userId}/clothing`);
+                push(clothingRef, clothingData)
+                    .then(() => {
+                        console.log("บันทึกข้อมูลสำเร็จ");
+                    })
+                    .catch(error => {
+                        console.error("ข้อผิดพลาดในการบันทึก:", error);
+                    });
+            }
+
+            // Reset form
+            clothingForm.reset();
+            currentClothingId = null;
+            saveBtn.textContent = 'บันทึก';
+        });
+
+        // Edit button handler
+        clothingList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('edit-btn')) {
+                const li = e.target.closest('li');
+                currentClothingId = li.getAttribute('data-id');
+                
+                // Extract data from list item
+                const name = li.querySelector('h5').textContent.replace('ชื่อ: ', '');
+                const details = li.querySelectorAll('small');
+                const type = details[0].textContent.replace('ประเภท: ', '');
+                const color = details[1].textContent.replace('สี: ', '');
+                const occasion = details[2].textContent.replace('โอกาส: ', '');
+
+                // Populate the form
+                clothingForm.clothingName.value = name;
+                clothingForm.clothingType.value = type;
+                clothingForm.clothingColor.value = color;
+                clothingForm.clothingOccasion.value = occasion;
+                saveBtn.textContent = 'อัปเดต';
+            }
+        });
+
+        // Delete button handler
+        clothingList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('delete-btn')) {
+                if (confirm("คุณต้องการลบข้อมูลนี้ใช่หรือไม่?")) {
+                    const li = e.target.closest('li');
+                    const clothingId = li.getAttribute('data-id');
+                    const userId = auth.currentUser.uid;
+                    const clothingRef = ref(db, `users/${userId}/clothing/${clothingId}`);
+                    remove(clothingRef)
+                        .then(() => {
+                            console.log("ลบข้อมูลสำเร็จ");
+                        })
+                        .catch(error => {
+                            console.error("ข้อผิดพลาดในการลบ:", error);
+                        });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
